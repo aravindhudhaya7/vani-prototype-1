@@ -1,0 +1,1348 @@
+:root {
+  /* Dominant Primary Theme Color: #d3701d */
+  --vv-primary: #d3701d;
+  --vv-primary-dark: #b35910;
+  --vv-primary-soft: #fdf3ea;
+  --vv-primary-tint: #f8e0c8;
+  --vv-gold: #d6a23c;
+  --vv-emerald: #0d6b48;
+  --vv-emerald-soft: #e6f4ee;
+  --vv-dark: #211d1b;
+  --vv-dark-soft: #2e2926;
+  --vv-text: #4a403a;
+  --vv-muted: #756860;
+  --vv-cream: #fcf8f3;
+  --vv-white: #ffffff;
+  --vv-hairline: #efe4d7;
+
+  /* Bootstrap 5 overrides */
+  --bs-primary: #d3701d;
+  --bs-primary-rgb: 211, 112, 29;
+  --bs-body-font-family: var(--font-lato), "Lato", sans-serif;
+  --bs-font-sans-serif: var(--font-lato), "Lato", sans-serif;
+  --bs-body-color: var(--vv-text);
+  --bs-body-bg: var(--vv-white);
+  --bs-heading-color: var(--vv-dark);
+}
+
+/* Strictly enforce Lato everywhere */
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+a,
+li,
+button,
+input,
+select,
+textarea,
+label,
+small,
+strong,
+em,
+blockquote,
+.btn,
+.form-control,
+.form-select,
+.navbar,
+.modal {
+  font-family: var(--font-lato), "Lato", sans-serif !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  color: var(--vv-text);
+  background-color: var(--vv-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth site-wide transitions */
+*,
+*::before,
+*::after {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+/* Max 60px section vertical rhythm for single-screen frame fitting */
+.vv-section {
+  padding-top: 52px;
+  padding-bottom: 52px;
+}
+
+@media (max-width: 767.98px) {
+  .vv-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 82px;
+}
+
+.fw-black {
+  font-weight: 900 !important;
+}
+
+/* Section Typography */
+.vv-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vv-primary);
+}
+
+.vv-kicker::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background-color: var(--vv-primary);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.vv-kicker-center::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background-color: var(--vv-primary);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.vv-sec-title {
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--vv-dark);
+}
+
+.vv-sec-title .vv-light {
+  font-weight: 300;
+}
+
+.vv-sec-title .vv-accent {
+  color: var(--vv-primary);
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* Pill Buttons (non-boxy) */
+.vv-btn-primary {
+  background-color: var(--vv-primary);
+  color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.72rem 1.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vv-btn-primary:hover,
+.vv-btn-primary:focus-visible {
+  background-color: var(--vv-primary-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(238, 131, 54, 0.55);
+}
+
+.vv-btn-white-pill {
+  background-color: #ffffff;
+  color: var(--vv-primary-dark);
+  border: 0;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.vv-btn-white-pill:hover {
+  background-color: var(--vv-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.vv-btn-outline-light {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.68rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  backdrop-filter: blur(4px);
+  transition: all 0.25s ease;
+}
+
+.vv-btn-outline-light:hover {
+  background-color: #ffffff;
+  color: var(--vv-primary-dark);
+  transform: translateY(-2px);
+}
+
+.vv-btn-outline-primary {
+  background-color: transparent;
+  color: var(--vv-primary-dark);
+  border: 1.5px solid var(--vv-primary);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.62rem 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: all 0.25s ease;
+}
+
+.vv-btn-outline-primary:hover {
+  background-color: var(--vv-primary);
+  color: #ffffff;
+}
+
+/* Shared Carousel Buttons & Dots */
+.vv-carousel-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background-color: var(--vv-primary-soft);
+  color: var(--vv-primary-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.vv-carousel-btn:hover {
+  background-color: var(--vv-primary);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.vv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background-color: #e4cbb2;
+  transition: all 0.28s ease;
+}
+
+.vv-dot.active {
+  width: 26px;
+  background-color: var(--vv-primary);
+}
+
+/* ================================
+   1. STATIONED NAVBAR (Topbar hides on scroll)
+================================ */
+.vv-header-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 26px -14px rgba(33, 29, 27, 0.16);
+  transition: box-shadow 0.3s ease;
+}
+
+.vv-topbar {
+  background-color: var(--vv-primary);
+  color: #ffffff;
+  font-size: 0.74rem;
+  max-height: 40px;
+  padding: 0.42rem 0;
+  opacity: 1;
+  overflow: hidden;
+  transition: max-height 0.32s ease, padding 0.32s ease, opacity 0.25s ease;
+}
+
+.vv-topbar.hidden {
+  max-height: 0;
+  padding: 0;
+  opacity: 0;
+}
+
+.vv-topbar a {
+  color: #ffffff;
+}
+
+.vv-topbar a:hover {
+  color: #fff2e0;
+  text-decoration: underline;
+}
+
+.vv-navbar-main {
+  padding: 0.55rem 0;
+  transition: padding 0.28s ease;
+}
+
+.vv-header-spacer {
+  height: 128px;
+}
+
+@media (max-width: 991.98px) {
+  .vv-header-spacer {
+    height: 92px;
+  }
+}
+
+.vv-nav-logo-left {
+  height: 75px;
+  max-height: 75px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.vv-nav-logo-mgi {
+  height: 78px;
+  max-height: 78px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 575.98px) {
+  .vv-nav-logo-left {
+    height: 62px;
+    max-height: 62px;
+  }
+}
+
+.vv-nav-logo-mgi:hover {
+  transform: scale(1.04);
+}
+
+.vv-nav-link {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vv-dark) !important;
+  padding: 0.45rem 0.65rem !important;
+  position: relative;
+  white-space: nowrap;
+}
+
+.vv-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--vv-primary);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.vv-nav-link:hover {
+  color: var(--vv-primary) !important;
+}
+
+.vv-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.vv-toggler {
+  border: 0;
+  border-radius: 999px;
+  width: 42px;
+  height: 42px;
+  background-color: var(--vv-primary-soft);
+  color: var(--vv-primary-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile dropdown menu */
+.vv-mobile-drawer {
+  border-top: 1px solid var(--vv-hairline);
+  padding: 0.75rem 0 1rem;
+}
+
+/* ================================
+   2. HERO CAROUSEL (Single screen fit)
+================================ */
+.vv-hero-carousel {
+  position: relative;
+  height: calc(100vh - 172px);
+  height: calc(100svh - 172px);
+  min-height: 460px;
+  max-height: 620px;
+  overflow: hidden;
+  background-color: #1f1b19;
+}
+
+.vv-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vv-hero-media.building {
+  object-position: center 78%;
+}
+
+.vv-hero-media.people {
+  object-position: center 26%;
+}
+
+.vv-hero-kenburns {
+  animation: vv-kb 14s ease-out infinite alternate;
+}
+
+@keyframes vv-kb {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.vv-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.44);
+  pointer-events: none;
+}
+
+.vv-hero-inner {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.vv-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--vv-primary);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+}
+
+.vv-hero-h1 {
+  font-size: clamp(2.15rem, 4.6vw, 3.85rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+}
+
+.vv-hero-h1 .vv-accent {
+  color: #ffc18e;
+  font-style: italic;
+}
+
+.vv-hero-sub {
+  font-size: clamp(0.95rem, 1.35vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 590px;
+  line-height: 1.6;
+}
+
+.vv-hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  transition: all 0.25s ease;
+}
+
+.vv-hero-arrow:hover {
+  background-color: var(--vv-primary);
+}
+
+.vv-hero-arrow.prev {
+  left: 16px;
+}
+
+.vv-hero-arrow.next {
+  right: 16px;
+}
+
+.vv-hero-dots {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Marquee */
+.vv-marquee {
+  background-color: var(--vv-dark);
+  color: #ffffff;
+  height: 44px;
+  overflow: hidden;
+}
+
+.vv-marquee-badge {
+  background-color: var(--vv-primary);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0 1.25rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.vv-marquee-viewport {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.vv-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: vv-marquee-move 34s linear infinite;
+}
+
+.vv-marquee:hover .vv-marquee-track {
+  animation-play-state: paused;
+}
+
+.vv-marquee-item {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0 1.5rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.vv-marquee-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--vv-primary);
+}
+
+@keyframes vv-marquee-move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ================================
+   3. FOUNDATIONS & STATS (Open organic, no boxes)
+================================ */
+.vv-stat-pill-item {
+  padding: 1.15rem 1rem;
+  border-left: 3px solid var(--vv-primary);
+  transition: transform 0.25s ease;
+}
+
+.vv-stat-pill-item:hover {
+  transform: translateX(4px);
+}
+
+.vv-stat-num {
+  font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--vv-primary);
+}
+
+/* ================================
+   4. ACADEMICS & FACILITIES (NPS Super 4 Accordion Strips!)
+================================ */
+.vv-cream-band {
+  background-color: var(--vv-cream);
+}
+
+.vv-accordion-strips {
+  display: flex;
+  gap: 14px;
+  height: 410px;
+}
+
+.vv-strip-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 62px;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease;
+  background-color: #211d1b;
+}
+
+.vv-strip-panel.active {
+  flex: 4.5 1 0;
+  cursor: default;
+}
+
+.vv-strip-panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.vv-strip-panel:hover img {
+  transform: scale(1.04);
+}
+
+.vv-strip-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 25%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.vv-strip-vertical-label {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  z-index: 2;
+  transition: opacity 0.25s ease;
+}
+
+.vv-strip-panel.active .vv-strip-vertical-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vv-strip-active-content {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 26px;
+  z-index: 2;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.35s ease 0.15s, transform 0.35s ease 0.15s;
+}
+
+.vv-strip-panel.active .vv-strip-active-content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.vv-strip-active-content h3 {
+  display: inline-block;
+  background-color: rgba(211, 112, 29, 0.92);
+  color: #ffffff;
+  padding: 0.32rem 0.85rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+  border-left: 4px solid #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 991.98px) {
+  .vv-accordion-strips {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .vv-strip-panel {
+    flex: none;
+    height: 68px;
+    border-radius: 16px;
+  }
+
+  .vv-strip-panel.active {
+    height: 300px;
+  }
+
+  .vv-strip-vertical-label {
+    left: 20px;
+    bottom: 50%;
+    transform: translateY(50%);
+    writing-mode: horizontal-tb;
+  }
+}
+
+/* ================================
+   5. SPORTS & CO-CURRICULAR (Single Frame Auto-Slide)
+================================ */
+.vv-sports-soft {
+  background: linear-gradient(135deg, #fff3e6 0%, #fde6cf 100%);
+}
+
+.vv-sports-frame {
+  position: relative;
+  height: clamp(290px, 44vw, 410px);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px -22px rgba(238, 131, 54, 0.32);
+  background-color: #211d1b;
+}
+
+.vv-sports-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vv-sports-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 1.8rem 1.5rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.78) 100%);
+  color: #ffffff;
+}
+
+.vv-sport-pill {
+  border: 0;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--vv-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.45rem 1rem;
+  transition: all 0.25s ease;
+}
+
+.vv-sport-pill:hover,
+.vv-sport-pill.active {
+  background-color: var(--vv-primary);
+  color: #ffffff;
+}
+
+/* ================================
+   6. TRUSTEES (Screenshot 2: Curved #d3701d Back Panel!)
+================================ */
+.vv-director-card {
+  position: relative;
+  height: 330px;
+  max-width: 290px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 0 0 14px 14px;
+}
+
+.vv-director-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 58%;
+  height: 100%;
+  background-color: var(--vv-primary);
+  border-top-left-radius: 56px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.vv-director-ghost-word {
+  position: absolute;
+  top: 14px;
+  left: 10px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 2.3rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.48);
+  text-transform: uppercase;
+  line-height: 1;
+  user-select: none;
+}
+
+.vv-director-img {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  height: 92%;
+  margin-left: 10%;
+  margin-top: 8%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 18px 18px 0 0;
+  display: block;
+}
+
+.vv-director-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 2.4rem 1.1rem 0.95rem;
+  background: linear-gradient(180deg, rgba(211, 112, 29, 0) 0%, rgba(211, 112, 29, 0.92) 55%, #d3701d 100%);
+  color: #ffffff;
+}
+
+.vv-chairman-photo {
+  border-radius: 28px;
+  overflow: hidden;
+  height: 310px;
+  box-shadow: -14px 14px 0 0 var(--vv-primary-tint);
+}
+
+.vv-chairman-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* ================================
+   7. INTERACTIVE CAMPUS VIEW (Left buttons + Right horizontal rectangle)
+================================ */
+.vv-tour-tab-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: 14px;
+  padding: 0.82rem 1.1rem;
+  background-color: #ffffff;
+  color: var(--vv-dark);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-align: left;
+  box-shadow: 0 6px 18px -12px rgba(33, 29, 27, 0.14);
+  transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vv-tour-tab-btn:hover {
+  background-color: var(--vv-primary-soft);
+  border-left-color: var(--vv-primary);
+  color: var(--vv-primary-dark);
+  transform: translateX(4px);
+}
+
+.vv-tour-tab-btn.active {
+  background-color: var(--vv-primary);
+  border-left-color: #7c3807;
+  color: #ffffff;
+  box-shadow: 0 14px 26px -12px rgba(211, 112, 29, 0.5);
+  transform: translateX(6px);
+}
+
+.vv-tour-rect-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 290px;
+  max-height: 430px;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #211d1b;
+  box-shadow: 0 24px 48px -22px rgba(33, 29, 27, 0.28);
+}
+
+.vv-tour-rect-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vv-tour-highlight-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.2rem 1.6rem 1.4rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.82) 100%);
+  color: #ffffff;
+}
+
+.vv-tour-title-highlight {
+  display: inline-block;
+  background-color: var(--vv-primary);
+  color: #ffffff;
+  padding: 0.28rem 0.85rem;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  margin-bottom: 0.35rem;
+  box-shadow: 0 8px 18px -6px rgba(211, 112, 29, 0.6);
+}
+
+/* ================================
+   8. NEWS & CHRONICLES (4-col auto-slide, open design)
+================================ */
+.vv-news-open-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s ease;
+}
+
+.vv-news-open-card:hover {
+  transform: translateY(-5px);
+}
+
+.vv-news-open-img {
+  height: 185px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+  background-color: var(--vv-primary-soft);
+}
+
+.vv-news-open-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.vv-news-open-card:hover .vv-news-open-img img {
+  transform: scale(1.06);
+}
+
+/* ================================
+   9. TESTIMONIALS (Minimized compact ribbon)
+================================ */
+.vv-testimonial-ribbon {
+  background-color: var(--vv-primary-soft);
+  border-radius: 28px;
+  padding: 2rem 2.25rem;
+}
+
+.vv-avatar-sm {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px var(--vv-primary);
+}
+
+@media (max-width: 767.98px) {
+  .vv-testimonial-ribbon {
+    padding: 1.5rem 1.25rem;
+    border-radius: 20px;
+  }
+}
+
+/* ================================
+   10. FAQ + COMPACT ENQUIRY (6-6)
+================================ */
+.vv-faq-row {
+  border-bottom: 1px solid var(--vv-hairline);
+}
+
+.vv-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  padding: 0.85rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--vv-dark);
+}
+
+.vv-faq-trigger:hover {
+  color: var(--vv-primary-dark);
+}
+
+.vv-form-soft {
+  background-color: var(--vv-cream);
+  border-radius: 24px;
+  padding: 1.5rem 1.6rem;
+}
+
+.vv-input-pill {
+  background-color: #ffffff;
+  border: 1.5px solid #eadcc9;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  color: var(--vv-dark);
+  padding: 0.52rem 0.82rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vv-input-pill:focus {
+  border-color: var(--vv-primary);
+  box-shadow: 0 0 0 3px rgba(238, 131, 54, 0.18);
+  outline: none;
+}
+
+/* ================================
+   11. MEENAKSHI GROUP (Open Logo Orbit — No MGI logo, no boxes)
+================================ */
+.vv-group-orbit-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--vv-dark);
+  transition: transform 0.28s ease, color 0.25s ease;
+}
+
+.vv-group-orbit-link:hover {
+  transform: translateY(-6px);
+  color: var(--vv-primary-dark);
+}
+
+.vv-group-medallion {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 14px 32px -14px rgba(238, 131, 54, 0.28);
+  border: 2px solid var(--vv-primary-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  margin-bottom: 0.7rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vv-group-orbit-link:hover .vv-group-medallion {
+  border-color: var(--vv-primary);
+  box-shadow: 0 18px 34px -12px rgba(238, 131, 54, 0.42);
+}
+
+.vv-group-medallion img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ================================
+   12. REACH US (Image above contacts + Map)
+================================ */
+.vv-reach-img {
+  height: 175px;
+  border-radius: 22px;
+  overflow: hidden;
+  margin-bottom: 1.15rem;
+}
+
+.vv-reach-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+}
+
+.vv-reach-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.55rem 0;
+  color: var(--vv-dark);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.vv-reach-link:hover {
+  color: var(--vv-primary-dark);
+  transform: translateX(4px);
+}
+
+.vv-reach-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--vv-primary-soft);
+  color: var(--vv-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vv-map-rounded {
+  border-radius: 24px;
+  overflow: hidden;
+  height: 100%;
+  min-height: 360px;
+  box-shadow: 0 18px 40px -22px rgba(33, 29, 27, 0.22);
+}
+
+.vv-map-rounded iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+  display: block;
+}
+
+/* ================================
+   13. FOOTER
+================================ */
+.vv-footer {
+  background-color: #1f1916;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.vv-footer-logo-wrap {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 0.65rem 0.9rem;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.vv-footer-logo-wrap img {
+  height: 85px;
+  max-height: 85px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.vv-footer-heading {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f9b682;
+  margin-bottom: 0.9rem;
+}
+
+.vv-footer-link {
+  display: inline-block;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 0.48rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.vv-footer-link:hover {
+  color: var(--vv-primary);
+  transform: translateX(3px);
+}
+
+.vv-social-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.vv-social-ring:hover {
+  background-color: var(--vv-primary);
+  border-color: var(--vv-primary);
+  transform: translateY(-2px);
+}
+
+.vv-footer-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ================================
+   14. FLOATING DUAL VERTICAL TABS + SLIDE-OUT DRAWER (Screenshot 3!)
+================================ */
+.vv-side-tabs {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1035;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vv-side-tab-btn {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  border: 0;
+  border-radius: 0 12px 12px 0;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 1.05rem 0.62rem;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.36);
+  transition: padding-left 0.25s ease, transform 0.25s ease;
+}
+
+.vv-side-tab-btn.enquire {
+  background-color: var(--vv-primary);
+  color: #ffffff;
+}
+
+.vv-side-tab-btn.admissions {
+  background-color: #1f2228;
+  color: #ffffff;
+  border-right: 3px solid var(--vv-primary);
+}
+
+.vv-side-tab-btn:hover {
+  padding-left: 0.88rem;
+}
+
+.vv-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 1050;
+}
+
+.vv-drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  background-color: #ffffff;
+  z-index: 1055;
+  overflow-y: auto;
+  box-shadow: -18px 0 48px rgba(0, 0, 0, 0.25);
+  border-top: 5px solid var(--vv-primary);
+}
+
+/* Back to Top */
+.vv-top-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background-color: var(--vv-primary);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1025;
+  box-shadow: 0 10px 24px -8px rgba(238, 131, 54, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all 0.28s ease;
+}
+
+.vv-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.vv-top-btn:hover {
+  background-color: var(--vv-primary-dark);
+  transform: translateY(-3px);
+}
