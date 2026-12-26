@@ -24,12 +24,14 @@ export interface StatItem {
   label: string;
 }
 
-export interface ExploreItem {
-  number: string;
+export interface AcademicStage {
+  id: string;
+  label: string;
+  grades: string;
   title: string;
-  shortLabel: string;
-  highlights: string[];
-  description: string;
+  summary: string;
+  pillars: { title: string; detail: string; icon: "spark" | "compass" | "book" | "award" }[];
+  subjects: string[];
   image: string;
   alt: string;
 }
@@ -45,7 +47,7 @@ export interface SportSlide {
 export interface TrusteeItem {
   name: string;
   role: string;
-  ghostText: string;
+  bio: string;
   image: string;
 }
 
@@ -93,11 +95,11 @@ export const schoolInfo = {
   affiliation: "Affiliated to CBSE, New Delhi • Affiliation No. 1930186",
   affiliationCode: "1930186",
   established: "Since 2002",
-  address: "No. 12, Vembuliamman Koil St, West K.K. Nagar, Chennai – 600078",
+  address: "No. 12, Vembuliamman Koil St, West K.K. Nagar, Chennai – 600 078",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Vani+Vidyalaya+Senior+Secondary+Junior+College+No+12+Vembuliamman+Koil+St+West+KK+Nagar+Chennai+600078",
   mapsEmbedUrl:
-    "https://maps.google.com/maps?q=Vani%20Vidyalaya%20West%20KK%20Nagar%20Chennai&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    "https://maps.google.com/maps?q=Vani%20Vidyalaya%20West%20KK%20Nagar%20Chennai&t=&z=15&ie=UTF8&iwloc=B&output=embed",
   phone: "+91 89259 77092",
   phoneHref: "tel:+918925977092",
   email: "admin@vanividyalaya.edu.in",
@@ -113,9 +115,9 @@ export const schoolInfo = {
 
 export const navItems: NavItem[] = [
   { label: "About", href: "#foundations" },
-  { label: "Academics", href: "#explore" },
-  { label: "Sports", href: "#champions" },
   { label: "Trustees", href: "#trustees" },
+  { label: "Pathways", href: "#explore" },
+  { label: "Sports", href: "#champions" },
   { label: "Campus", href: "#virtual-tour" },
   { label: "News", href: "#news" },
   { label: "Contact", href: "#contact" },
@@ -125,7 +127,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "campus-film",
     type: "video",
-    videoSrc: "/assets/videos/campus-hero.mp4",
+    videoSrc: "/assets/video/mgi-ad.mp4",
     image: "/assets/campus/hero-campus.webp",
     mediaPosition: "building",
     badge: "Admissions Open 2027–28 • Pre-KG to XII",
@@ -134,7 +136,7 @@ export const heroSlides: HeroSlide[] = [
     titleAccent: "Excellence.",
     subtitle:
       "Vani Vidyalaya Senior Secondary & Junior College — nurturing confident CBSE learners in West K.K. Nagar, Chennai since 2002.",
-    primaryCta: { label: "Explore Academics", href: "#explore" },
+    primaryCta: { label: "Academic Pathways", href: "#explore" },
     secondaryCta: { label: "Campus Tour", href: "#virtual-tour" },
   },
   {
@@ -148,7 +150,7 @@ export const heroSlides: HeroSlide[] = [
     titleAccent: "Leaders.",
     subtitle:
       "Consistent 100% Class X & XII Board pass rates powered by experienced faculty, smart classrooms, and hands-on STEM laboratories.",
-    primaryCta: { label: "View Facilities", href: "#explore" },
+    primaryCta: { label: "Explore Programs", href: "#explore" },
     secondaryCta: { label: "Admissions FAQ", href: "#admissions" },
   },
   {
@@ -182,67 +184,127 @@ export const foundationStats: StatItem[] = [
   { value: 100, suffix: "%", label: "Board Pass Rate" },
 ];
 
-export const exploreItems: ExploreItem[] = [
+/* Completely redesigned content: NEP-aligned CBSE Academic Pathways & Learning Journey */
+export const academicStages: AcademicStage[] = [
   {
-    number: "01",
-    title: "Science Labs",
-    shortLabel: "Science Labs",
-    highlights: ["Physics, Chemistry & Biology", "Hands-on CBSE practicals"],
-    description:
-      "Fully equipped laboratories nurturing inquiry-based experimentation and conceptual mastery.",
-    image: "/assets/campus/physics-lab.webp",
-    alt: "Vani Vidyalaya Physics Lab",
-  },
-  {
-    number: "02",
-    title: "Smart Classrooms",
-    shortLabel: "Smart Classrooms",
-    highlights: ["Interactive learning", "Focused mentoring"],
-    description:
-      "Bright, collaborative classrooms designed for visual clarity and active participation.",
-    image: "/assets/campus/biology-lab.webp",
-    alt: "Vani Vidyalaya Smart Classroom session",
-  },
-  {
-    number: "03",
-    title: "Library & Knowledge Hub",
-    shortLabel: "Central Library",
-    highlights: ["Curated CBSE references", "Quiet reading hall"],
-    description:
-      "A calm reading sanctuary stocked with journals, literature, and exam-prep volumes.",
-    image: "/assets/campus/library.webp",
-    alt: "Vani Vidyalaya Central Library",
-  },
-  {
-    number: "04",
-    title: "Performing Arts",
-    shortLabel: "Performing Arts",
-    highlights: ["Bharatanatyam & Vocal", "Annual day stage"],
-    description:
-      "Vibrant spaces celebrating Tamil heritage, classical dance, music, and drama.",
-    image: "/assets/gallery/bharatanatyam.webp",
-    alt: "Bharatanatyam practice at Vani Vidyalaya",
-  },
-  {
-    number: "05",
-    title: "Robotics & Computer Lab",
-    shortLabel: "Robotics & IT",
-    highlights: ["Coding & digital skills", "STEM competitions"],
-    description:
-      "Modern computing workstations preparing students for logic, coding, and innovation.",
-    image: "/assets/campus/computer-lab.webp",
-    alt: "Vani Vidyalaya Computer Lab",
-  },
-  {
-    number: "06",
-    title: "Early Years Wing",
-    shortLabel: "Early Years",
-    highlights: ["Pre-KG to UKG", "Playful discovery"],
-    description:
-      "Warm foundational classrooms nurturing phonics, motor skills, and cultural joy.",
+    id: "foundational",
+    label: "Foundational",
+    grades: "Pre-KG – Grade II",
+    title: "Joyful Discovery & Strong Early Habits",
+    summary:
+      "Play-based phonics, sensory numeracy, storytelling, and warm cultural celebrations spark curiosity and emotional security in every young learner.",
+    pillars: [
+      {
+        title: "Phonics & Language Fluency",
+        detail: "Interactive reading circles building confident English & Tamil expression.",
+        icon: "spark",
+      },
+      {
+        title: "Concrete Numeracy",
+        detail: "Activity kits, patterns, and puzzles making early math joyful.",
+        icon: "compass",
+      },
+      {
+        title: "Values & Motor Growth",
+        detail: "Music, rhythm, art, and cultural festivals woven into weekly routines.",
+        icon: "award",
+      },
+    ],
+    subjects: ["English", "Tamil / Hindi", "Numeracy", "EVS", "Art & Rhythm"],
     image: "/assets/campus/festivals.webp",
-    alt: "Early Years celebrations at Vani Vidyalaya",
+    alt: "Young learners celebrating cultural activities at Vani Vidyalaya",
   },
+  {
+    id: "preparatory",
+    label: "Preparatory",
+    grades: "Grades III – V",
+    title: "Curiosity-Led Concept Mastery",
+    summary:
+      "Structured NCERT foundations blend seamlessly with project work, oral presentations, coding readiness, and collaborative team learning.",
+    pillars: [
+      {
+        title: "Inquiry-Based Science",
+        detail: "Simple experiments and observation journals turning questions into clarity.",
+        icon: "compass",
+      },
+      {
+        title: "Reading & Expression",
+        detail: "Guided library hours strengthening comprehension, vocabulary, and speaking.",
+        icon: "book",
+      },
+      {
+        title: "Digital & Creative Skills",
+        detail: "Early computing logic, visual arts, yoga, and heritage sports.",
+        icon: "spark",
+      },
+    ],
+    subjects: ["English", "II Language", "Mathematics", "Science", "Social Studies", "IT"],
+    image: "/assets/campus/library.webp",
+    alt: "Preparatory students reading together in the central library",
+  },
+  {
+    id: "middle",
+    label: "Middle School",
+    grades: "Grades VI – VIII",
+    title: "Analytical Thinking & Real-World Skills",
+    summary:
+      "Students transition to deeper subject specialization, laboratory experimentation, structured robotics, debate clubs, and leadership responsibilities.",
+    pillars: [
+      {
+        title: "STEM & Lab Exposure",
+        detail: "Dedicated Physics, Chemistry, Biology, and coding lab practicals.",
+        icon: "compass",
+      },
+      {
+        title: "Logical & Olympiad Prep",
+        detail: "Guided problem-solving sessions fostering competitive academic confidence.",
+        icon: "award",
+      },
+      {
+        title: "House Leadership & Clubs",
+        detail: "Active roles in eco, literary, music, and inter-school sports squads.",
+        icon: "spark",
+      },
+    ],
+    subjects: ["Languages", "Mathematics", "Physics", "Chemistry", "Biology", "Robotics & CS"],
+    image: "/assets/campus/biology-lab.webp",
+    alt: "Middle school students collaborating during science learning",
+  },
+  {
+    id: "senior",
+    label: "Senior Secondary",
+    grades: "Grades IX – XII",
+    title: "Board Distinction & Career Readiness",
+    summary:
+      "Focused CBSE mentorship across Science and Commerce streams with intensive practical coaching, personalized revision plans, and career guidance.",
+    pillars: [
+      {
+        title: "100% Board Mentorship",
+        detail: "Individual performance tracking, doubt-clearing clinics, and mock assessments.",
+        icon: "award",
+      },
+      {
+        title: "Science & Commerce Streams",
+        detail: "Expert faculty across PCM, PCB, Computer Science, Accountancy & Economics.",
+        icon: "book",
+      },
+      {
+        title: "Higher-Ed & Entrance Edge",
+        detail: "Analytical rigor supporting NEET, JEE, CA, and premier university pathways.",
+        icon: "compass",
+      },
+    ],
+    subjects: ["PCM / PCB", "Computer Science", "Accountancy", "Business Studies", "Economics"],
+    image: "/assets/campus/physics-lab.webp",
+    alt: "Senior secondary students conducting physics practical experiments",
+  },
+];
+
+export const pathwayHighlights = [
+  "NEP 2020 Aligned CBSE",
+  "Individual Mentorship",
+  "Experiential STEM Labs",
+  "Career & Board Guidance",
 ];
 
 export const sportsSlides: SportSlide[] = [
@@ -308,19 +370,19 @@ export const boardTrustees: TrusteeItem[] = [
   {
     name: "Tmt. Meenakshi Ammal",
     role: "Founder",
-    ghostText: "FOUNDER",
+    bio: "Visionary philanthropist who established the Meenakshi Group to bring value-based education to every family.",
     image: "/assets/leadership/meenakshi-ammal.webp",
   },
   {
     name: "Thiru A.N. Radhakrishnan",
     role: "Founder Chairman",
-    ghostText: "CHAIRMAN",
+    bio: "Decades of academic leadership guiding institutions across Chennai and Uthiramerur with discipline and grace.",
     image: "/assets/leadership/radhakrishnan.webp",
   },
   {
     name: "Mrs. Gomathi Radhakrishnan",
     role: "Managing Trustee",
-    ghostText: "TRUSTEE",
+    bio: "Championing student wellbeing, cultural roots, and warm classrooms where every child thrives with confidence.",
     image: "/assets/leadership/gomathi.webp",
   },
 ];
@@ -473,8 +535,7 @@ export const admissionFaqs: FaqItem[] = [
   },
   {
     question: "Which board is Vani Vidyalaya affiliated to?",
-    answer:
-      "Affiliated to CBSE, New Delhi — Affiliation No. 1930186.",
+    answer: "Affiliated to CBSE, New Delhi — Affiliation No. 1930186.",
   },
   {
     question: "Can parents tour the campus before applying?",
@@ -557,9 +618,9 @@ export const footerColumns = [
   {
     heading: "Academics",
     links: [
-      { label: "Early Years Wing", href: "#explore" },
-      { label: "Science & Robotics", href: "#explore" },
-      { label: "Central Library", href: "#explore" },
+      { label: "Academic Pathways", href: "#explore" },
+      { label: "Foundational & Primary", href: "#explore" },
+      { label: "Senior Secondary", href: "#explore" },
       { label: "Sports", href: "#champions" },
     ],
   },

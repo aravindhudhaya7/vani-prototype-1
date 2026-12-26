@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Mail, Phone, X } from "lucide-react";
 import { gradeOptions, schoolInfo } from "@/data/schoolData";
@@ -25,7 +26,6 @@ const emptyForm: DrawerForm = {
 
 export default function EnquiryDrawer() {
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<"enquire" | "admissions">("enquire");
   const [form, setForm] = useState<DrawerForm>(emptyForm);
   const [errors, setErrors] = useState<Partial<Record<keyof DrawerForm, string>>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -46,8 +46,7 @@ export default function EnquiryDrawer() {
     };
   }, [open]);
 
-  const openDrawer = (nextMode: "enquire" | "admissions") => {
-    setMode(nextMode);
+  const openDrawer = () => {
     setSubmitted(false);
     setErrors({});
     setOpen(true);
@@ -72,22 +71,21 @@ export default function EnquiryDrawer() {
 
   return (
     <>
-      {/* Dual Floating Vertical Right-Edge Buttons (Matches Screenshot 3) */}
+      {/* Dual Floating Vertical Right-Edge Buttons */}
       <div className="vv-side-tabs" aria-label="Quick admissions actions">
         <button
           type="button"
           className="vv-side-tab-btn enquire"
-          onClick={() => openDrawer("enquire")}
+          onClick={openDrawer}
         >
           Enquire Now
         </button>
-        <button
-          type="button"
-          className="vv-side-tab-btn admissions"
-          onClick={() => openDrawer("admissions")}
+        <Link
+          href="/admissions"
+          className="vv-side-tab-btn admissions text-center"
         >
           Admissions 2027
-        </button>
+        </Link>
       </div>
 
       {/* Right Slide-Out Drawer */}
@@ -122,14 +120,10 @@ export default function EnquiryDrawer() {
                       color: "#d3701d",
                     }}
                   >
-                    {mode === "admissions"
-                      ? "Admissions 2027–28"
-                      : "Quick Callback"}
+                    Quick Callback
                   </span>
                   <h2 className="fw-black fs-4 mb-0" style={{ color: "#211d1b" }}>
-                    {mode === "admissions"
-                      ? "Apply to Vani Vidyalaya"
-                      : "Enquire Now"}
+                    Enquire Now
                   </h2>
                 </div>
                 <button

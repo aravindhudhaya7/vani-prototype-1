@@ -12,11 +12,12 @@ export default function Hero() {
   const slide = heroSlides[activeIndex];
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    const delay = slide.type === "video" && !videoFailed ? 12000 : 6000;
+    const timer = setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % heroSlides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [activeIndex, slide.type, videoFailed]);
 
   const prev = () =>
     setActiveIndex((i) => (i === 0 ? heroSlides.length - 1 : i - 1));
@@ -46,8 +47,9 @@ export default function Hero() {
               muted
               loop
               playsInline
+              preload="auto"
               onError={() => setVideoFailed(true)}
-              className={`vv-hero-media ${slide.mediaPosition}`}
+              className="vv-hero-media video-center"
             />
           ) : (
             <img

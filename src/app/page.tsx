@@ -1,3 +1,4 @@
+import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import MarqueeBar from "@/components/MarqueeBar";
@@ -18,14 +19,15 @@ import BackToTop from "@/components/BackToTop";
 export default function HomePage() {
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
         <MarqueeBar />
         <FoundationsStats />
+        <Trustees />
         <ExploreGrid />
         <ChampionsGrid />
-        <Trustees />
         <VirtualTour />
         <WhatsNew />
         <Testimonials />

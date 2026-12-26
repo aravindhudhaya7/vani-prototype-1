@@ -13,7 +13,7 @@ interface RevealProps {
 export default function Reveal({
   children,
   delay = 0,
-  y = 24,
+  y = 22,
   className = "",
 }: RevealProps) {
   return (
@@ -21,7 +21,7 @@ export default function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.68, delay, ease: [0.19, 1, 0.22, 1] }}
       className={className}
     >
       {children}
